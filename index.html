@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spancast — Native Draft Architectures for Speculative Decoding in the Coding Era</title>
+  <meta name="description" content="Spancast is a native non-Transformer draft architecture with Masked Parallel Tree Decoding that accelerates 17 frozen LLMs (3B–32B) zero-shot over plain text." />
+  <meta property="og:title" content="Spancast: Native Draft Architectures for Speculative Decoding in the Coding Era" />
+  <meta property="og:description" content="Native non-Transformer draft architecture with Grouped State Channel, Null-Key Attention, and Masked Parallel Tree Decoding. 7.80 mean accepted tokens/step and 2.9x–5.0x speedup across 17 LLMs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hoyant-su.github.io/Spancast/" />
+  <meta property="og:image" content="https://hoyant-su.github.io/Spancast/assets/fig_overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spancast: Native Draft Architectures for Speculative Decoding in the Coding Era" />
+  <meta name="twitter:description" content="A native non-Transformer draft architecture accelerating 17 LLMs (3B–32B) zero-shot across 18 benchmarks." />
+  <meta name="twitter:image" content="https://hoyant-su.github.io/Spancast/assets/fig_overview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">Spancast</a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#results">Results</a>
+        <a href="#mechanisms">Mechanisms</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container">
+      <p class="eyebrow">arXiv:2612.05048 &middot; Speculative Decoding</p>
+      <h1 class="title">
+        <span class="title-accent">Spancast</span>: Native Draft Architectures for Speculative Decoding in the Coding Era
+      </h1>
+
+      <div class="authors">
+        <span class="author">Haoyang Su<sup>1,2</sup></span>
+        <span class="author-sep">&middot;</span>
+        <span class="author">Weiran Huang<sup>2,3</sup></span>
+      </div>
+      <div class="affiliations">
+        <span><sup>1</sup>Fudan University</span>
+        <span><sup>2</sup>Shanghai Innovation Institute</span>
+        <span><sup>3</sup>Shanghai Jiao Tong University</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.05048" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Paper (arXiv)
+        </a>
+        <a class="btn btn-dark" href="https://github.com/Hoyant-Su/Spancast" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          Code (GitHub)
+        </a>
+        <a class="btn btn-hf" href="https://huggingface.co/Hoyant-Su/Spancast" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Model (Hugging Face)
+        </a>
+        <a class="btn btn-ghost" href="https://huggingface.co/papers/2612.05048" target="_blank" rel="noopener">
+          HF Daily Papers
+        </a>
+        <a class="btn btn-ghost" href="#citation">
+          BibTeX
+        </a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-val">17 LLMs</div>
+          <div class="stat-label">Zero-shot across 15 families (3B–32B)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">7.80</div>
+          <div class="stat-label">Mean accepted tokens/step (18 benchmarks)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">2.9&times;&ndash;5.0&times;</div>
+          <div class="stat-label">Wall-clock decoding speedup on H100</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">~2.25 ms</div>
+          <div class="stat-label">Constant-depth 127-node tree drafting</div>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <button class="fig-zoom" data-src="assets/fig_overview.png" data-caption="Figure 1: Mean accepted length (τ) versus wall-clock speedup across 17 target models (15 families) and 18 benchmarks." aria-label="Zoom Figure 1">
+          <img src="assets/fig_overview.png" alt="Spancast overview results across 17 target models and 18 benchmarks" loading="eager" />
+        </button>
+        <figcaption>
+          <strong>Figure 1.</strong> Mean accepted length (&tau;) versus wall-clock speedup across 17 target models in 15 families and 18 benchmarks (bfloat16, greedy decoding, batch size 1 on H100). (a) 18-benchmark mean per model against target-agnostic and target-coupled baselines on Qwen3-8B. (b) 17-model mean per benchmark across target-agnostic methods. <em>Click any figure to enlarge.</em>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="abstract" class="section section-alt">
+      <div class="container narrow">
+        <h2>Abstract</h2>
+        <p class="lead">
+          Modern AI increasingly relies on language model agents that solve tasks by iteratively generating and editing code. Repeatedly producing long code blocks makes token-by-token decoding a major latency bottleneck. Speculative decoding accelerates generation while preserving model outputs by combining a fast draft model with parallel target verification. Unlike natural language, executable code consists largely of predictable syntax and repeated identifiers broken by occasional branching points. However, existing speculative decoding methods fail to exploit the distinct structure of code. Learned drafters rely on stateless Transformer blocks designed for single-step text prediction, while retrieval methods stop at exact substring copies. We introduce <strong>Spancast</strong>, a native non-Transformer draft architecture with Masked Parallel Tree Decoding. Spancast replaces Transformer layers with <strong>Grouped State Channel</strong> for stateful recurrence across tokens and <strong>Null-Key Attention</strong> to skip the prefix via a zero-value key. <strong>Masked Parallel Tree Decoding</strong> drafts spans in parallel and expands likely branches in constant steps. Spancast surpasses existing learned and retrieval baselines in average acceptance length, lowers inter-token latency across target models, and transfers zero-shot to unseen target models.
+        </p>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Architecture &amp; Decoding Workflow</h2>
+          <p>Three components derived natively for parallel span drafting over plain text with an independent vocabulary.</p>
+        </div>
+
+        <figure class="paper-figure">
+          <button class="fig-zoom" data-src="assets/fig_model_architecture.png" data-caption="Figure 2: Spancast architecture — Grouped State Channel (GSC), Null-Key Attention, Shared Prefix Memory, and Masked Parallel Tree Decoding." aria-label="Zoom Figure 2">
+            <img src="assets/fig_model_architecture.png" alt="Spancast architecture diagram" loading="lazy" />
+          </button>
+          <figcaption>
+            <strong>Figure 2.</strong> (a) An L<sub>pref</sub>-layer prefix encoder feeds a shared R-layer parallel draft decoder through an all-layer shared KV memory bank and state bridge. (b) Grouped State Channel decouples unit-RMS spherical state carry from unconstrained gated outputs. (c) Null-Key Attention adds a learned zero-value key (&empty;) and continuous-phase RoPE.
+          </figcaption>
+        </figure>
+
+        <div class="card-grid three-col">
+          <article class="info-card">
+            <div class="card-tag">01 &middot; Sequence &amp; State</div>
+            <h3>Grouped State Channel (GSC)</h3>
+            <p>
+              Maintains G parallel unit-RMS recurrent states on the hypersphere while leaving gated bilinear feature readouts unconstrained, paired with orthogonal cross-group mixing for multi-token syntactic continuity.
+            </p>
+          </article>
+          <article class="info-card">
+            <div class="card-tag">02 &middot; Retrieval &amp; Abstention</div>
+            <h3>Null-Key Attention</h3>
+            <p>
+              Augments causal prefix and draft attention with a learned zero-value null key (&empty;) and continuous-phase RoPE, letting novel tokens abstain cleanly from attending to the prefix while sharpening verbatim span copying.
+            </p>
+          </article>
+          <article class="info-card">
+            <div class="card-tag">03 &middot; Constant-Depth Drafting</div>
+            <h3>Masked Parallel Tree Decoding</h3>
+            <p>
+              Compiles multi-layer prefix states into one shared KV bank and drafts 127-node candidate trees across two branching levels in constant parallel depth (~2.25 ms CUDA-Graph latency at K=32).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Zero-Shot Transfer Across 17 Target LLMs</h2>
+          <p>18-benchmark means under greedy decoding (<code>bfloat16</code>, batch size 1, max length 8,192) on an NVIDIA H100 GPU.</p>
+        </div>
+
+        <div class="explorer-controls" role="region" aria-label="Benchmark explorer controls">
+          <div class="control-group">
+            <span class="control-label">Metric</span>
+            <div class="pill-group" id="metric-pills">
+              <button class="pill active" data-metric="speedup">Wall-Clock Speedup (&times;)</button>
+              <button class="pill" data-metric="tau">Mean Accepted Length (&tau;)</button>
+              <button class="pill" data-metric="itl">ITL: AR vs Spancast (ms/tok)</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Scale</span>
+            <div class="pill-group" id="tier-pills">
+              <button class="pill active" data-tier="all">All 17 Models</button>
+              <button class="pill" data-tier="small">3B&ndash;9B</button>
+              <button class="pill" data-tier="large">14B&ndash;32B</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-panel" id="interactive-chart" aria-live="polite"></div>
+
+        <div class="table-wrap">
+          <table class="results-table" id="results-table">
+            <thead>
+              <tr>
+                <th>Target Model</th>
+                <th>Family</th>
+                <th class="num">Size</th>
+                <th class="num">AR ITL (ms/tok)</th>
+                <th class="num">Spancast Mean &tau;</th>
+                <th class="num">Spancast ITL (ms/tok)</th>
+                <th class="num">Speedup</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanisms" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mechanistic &amp; System Analysis</h2>
+          <p>Direct probes of the draft backbone and end-to-end latency behavior across workloads and target scales.</p>
+        </div>
+
+        <div class="mech-block">
+          <figure class="paper-figure">
+            <button class="fig-zoom" data-src="assets/fig_arch_mechanisms.png" data-caption="Figure 3: Internal architectural mechanisms of Spancast on Qwen3-8B." aria-label="Zoom Figure 3">
+              <img src="assets/fig_arch_mechanisms.png" alt="Internal architectural mechanisms of Spancast" loading="lazy" />
+            </button>
+            <figcaption>
+              <strong>Figure 3.</strong> Internal architectural mechanisms on Qwen3-8B. (a) Novel-token position-0 attention mass per head with layer medians. (b) Prefix-head null-key weights on novel tokens vs. long copies by match length. (c) Prefix survival over a 32-token horizon vs. a matched Transformer.
+            </figcaption>
+          </figure>
+          <div class="card-grid three-col compact-cards">
+            <div class="finding-card">
+              <h4>Eliminating Attention Sinks</h4>
+              <p>Without a null key, standard softmax concentrates over <strong>40%</strong> of decoder attention mass onto position 0 during novel generation. Null-Key Attention removes this sink almost completely.</p>
+            </div>
+            <div class="finding-card">
+              <h4>Dynamic Abstention vs. Copying</h4>
+              <p>Specialized prefix copy heads assign high null-key weight on novel tokens (match length 0) and drop it sharply on repeated code spans (match length &ge; 6) to retrieve verbatim tokens.</p>
+            </div>
+            <div class="finding-card">
+              <h4>Survival Beyond Perplexity</h4>
+              <p>GSC slows survival decay past step 4 relative to a matched Transformer. Lower single-step prefix NLL alone (e.g., Mamba-2 or RWKV-7) does not maximize parallel span acceptance.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mech-block">
+          <figure class="paper-figure">
+            <button class="fig-zoom" data-src="assets/fig_system_mechanisms.png" data-caption="Figure 4: Context reuse spectrum, constant-depth horizon scaling, and target-scale amortization." aria-label="Zoom Figure 4">
+              <img src="assets/fig_system_mechanisms.png" alt="Context reuse, horizon scaling, and target-scale amortization" loading="lazy" />
+            </button>
+            <figcaption>
+              <strong>Figure 4.</strong> (a) Accepted length (&tau;) versus context reuse fraction across Qwen3-8B samples alongside Coding and General QA densities. (b, top) Isolated drafting latency across draft horizon K=4..32. (b, bottom) Normalized decoding step time across 17 target models from 3B to 32B parameters.
+            </figcaption>
+          </figure>
+          <div class="card-grid three-col compact-cards">
+            <div class="finding-card">
+              <h4>Context Reuse Spectrum</h4>
+              <p>Spancast matches neural drafters on novel general QA, overtakes target-coupled DFlash under moderate reuse, and reaches <strong>~16.5</strong> median accepted tokens on edit-heavy code spans.</p>
+            </div>
+            <div class="finding-card">
+              <h4>Constant-Depth Horizon Scaling</h4>
+              <p>Expanding the draft horizon <strong>8&times;</strong> (from K=4 to K=32) leaves full-tree CUDA-Graph drafting latency nearly flat near <strong>~2 ms</strong>, whereas sequential drafters scale linearly.</p>
+            </div>
+            <div class="finding-card">
+              <h4>Cross-Scale Amortization</h4>
+              <p>As target models scale from 3B to 32B, constant drafting overhead amortizes cleanly, bringing 32B step-time ratios close to non-parametric SuffixTree.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>Quickstart &amp; Release Roadmap</h2>
+          <p>Run Spancast on vLLM with the released checkpoint and draft tokenizer.</p>
+        </div>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>bash</span>
+            <button class="copy-btn" data-copy="quickstart-code">Copy</button>
+          </div>
+          <pre id="quickstart-code"><code>git clone https://github.com/Hoyant-Su/Spancast.git
+cd Spancast
+pip install -r requirements.txt
+
+huggingface-cli download Hoyant-Su/Spancast \
+  step_72000.pt drafter_tokenizer.json \
+  --local-dir checkpoints/spancast_98m
+
+bash run_inference.sh \
+  --model qwen3_8b \
+  --benchmark canitedit \
+  --checkpoint checkpoints/spancast_98m/step_72000.pt \
+  --tokenizer checkpoints/spancast_98m/drafter_tokenizer.json</code></pre>
+        </div>
+
+        <div class="roadmap">
+          <div class="roadmap-item done">
+            <span class="rm-badge">Live</span>
+            <div>
+              <strong>Phase 1 &mdash; Inference &amp; Evaluation Suite</strong>
+              <p>Standalone vLLM inference engine, fused Triton &amp; Hopper CUDA kernels, Rust PyO3 tree-verification host, 17 target model configs, 18 benchmark suites, and <code>run_inference.sh</code>.</p>
+            </div>
+          </div>
+          <div class="roadmap-item done">
+            <span class="rm-badge">Live</span>
+            <div>
+              <strong>Phase 2 &mdash; Preprint &amp; Pretrained Weights</strong>
+              <p>arXiv preprint (<a href="https://arxiv.org/abs/2612.05048" target="_blank" rel="noopener">2612.05048</a>) and public Hugging Face release (<a href="https://huggingface.co/Hoyant-Su/Spancast" target="_blank" rel="noopener">Hoyant-Su/Spancast</a>) of <code>step_72000.pt</code> and <code>drafter_tokenizer.json</code>.</p>
+            </div>
+          </div>
+          <div class="roadmap-item next">
+            <span class="rm-badge">Next</span>
+            <div>
+              <strong>Phase 3 &mdash; Training &amp; Ablations</strong>
+              <p>Full training pipeline, corpus preparation, and architectural/decoding ablation scripts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>Citation</h2>
+          <p>If you find Spancast useful in your research, please cite:</p>
+        </div>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>bibtex</span>
+            <button class="copy-btn" data-copy="bibtex-code">Copy BibTeX</button>
+          </div>
+          <pre id="bibtex-code"><code>@misc{su2026nativedraftarchitecturesspeculative,
+      title={Native Draft Architectures for Speculative Decoding in the Coding Era},
+      author={Haoyang Su and Weiran Huang},
+      year={2026},
+      eprint={2612.05048},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2612.05048},
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Spancast &middot; Haoyang Su &amp; Weiran Huang (2026)</span>
+      <div class="footer-links">
+        <a href="https://arxiv.org/abs/2612.05048" target="_blank" rel="noopener">arXiv</a>
+        <a href="https://github.com/Hoyant-Su/Spancast" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/Hoyant-Su/Spancast" target="_blank" rel="noopener">Hugging Face</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close enlarged figure">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
