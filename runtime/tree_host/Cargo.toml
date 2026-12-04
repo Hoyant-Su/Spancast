@@ -1,0 +1,21 @@
+# The host side of the drafter's tree and of its verification, as a Python extension module built with
+# cargo (cargo build --release --offline; the library is copied to runtime/tree_host.so by runtime/tree_host/build.sh)
+[package]
+name = "tree_host"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "tree_host"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module"] }
+numpy = "0.23"
+tokenizers = { version = "=0.23.2", default-features = false, features = ["onig"] }
+rayon = "=1.12.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

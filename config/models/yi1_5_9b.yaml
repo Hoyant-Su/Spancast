@@ -1,0 +1,8 @@
+engine:
+  model: 01-ai/Yi-1.5-9B-Chat
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3
+  max_model_len: 12288
+  hf_overrides:
+    max_position_embeddings: 12288

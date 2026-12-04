@@ -1,0 +1,5 @@
+engine:
+  model: HuggingFaceTB/SmolLM3-3B
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3

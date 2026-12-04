@@ -1,0 +1,6 @@
+engine:
+  model: allenai/OLMo-2-1124-7B-Instruct
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3
+  max_model_len: 12288

@@ -1,0 +1,7 @@
+engine:
+  model: LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3
+  trust_remote_code: true
+  max_model_len: 12288

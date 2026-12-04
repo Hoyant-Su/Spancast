@@ -1,0 +1,6 @@
+engine:
+  model: infly/OpenCoder-8B-Instruct
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3
+  trust_remote_code: true

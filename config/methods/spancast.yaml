@@ -1,0 +1,5 @@
+inherit_shared: true
+proposer_class: algo.tree_verification.proposer.SpancastProposer
+method:
+  drafter: spancast_drafter
+  form: spancast_parallel_tree

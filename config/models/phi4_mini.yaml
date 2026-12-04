@@ -1,0 +1,5 @@
+engine:
+  model: microsoft/Phi-4-mini-instruct
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3

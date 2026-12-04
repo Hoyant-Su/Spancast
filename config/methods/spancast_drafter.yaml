@@ -1,0 +1,5 @@
+inherit_shared: true
+method:
+  model: spancast_98m
+  save: checkpoints/spancast_98m/step_72000.pt
+  steps: algo.spancast.inference_steps.SpancastInferenceSteps

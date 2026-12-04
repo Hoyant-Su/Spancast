@@ -1,0 +1,5 @@
+engine:
+  model: Qwen/Qwen3-8B
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 4

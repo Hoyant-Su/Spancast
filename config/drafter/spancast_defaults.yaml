@@ -1,0 +1,18 @@
+# Default architecture, initialization, and stability hyperparameters for Spancast.
+head_dim: 64
+chunk_size: 32
+chunk_overlap: 16
+all_layers_init_logit: 2.0
+phase_scale: 0.5
+log_freq_min: -12.0
+log_freq_max: 2.0
+log_gamma_min: -2.0
+log_gamma_max: 3.0
+gamma_init: 2.0
+null_bias_init: 0.5
+beta_init_min: -0.5
+beta_init_max: 1.5
+m1_init_scale: 0.8
+m2_init_scale: 0.6
+ma_init_scale: 0.3
+deep_skip_init: 0.75

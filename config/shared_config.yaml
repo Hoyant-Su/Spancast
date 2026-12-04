@@ -1,0 +1,110 @@
+# ==============================================================================
+# Single Source of Truth for Aligned Inference Evaluation (`shared_config.yaml`)
+# ==============================================================================
+# Every evaluation run inherits its engine, protocol, and drafter decoding
+# settings from this file through `infra/config.py`.
+
+engine:
+  batch_size: 1
+  dtype: bfloat16
+  temperature: 0.0
+  gpu_memory_utilization: 0.92
+  max_model_len: 8192
+  max_num_seqs: 64
+  seed: 42
+  enable_prefix_caching: false
+  multiprocessing: false
+  batch_invariant: false
+
+protocol:
+  warmup_tokens: 64
+  limit_to_plain_length: true
+  thinking: false
+  host_bridge:
+    threads: 12
+    max_switches: 1073741824
+
+drafter_eval:
+  policy: single
+  custom_runner: tree_verify_runner
+  device: cuda
+  dtype: bfloat16
+  draft_tokens: 32
+  head_passes: 1
+  cache_tokens: 12288
+  pointer_spans: [1024, 2048, 4096, 8192, 12288]
+  block_tokens: 256
+  resplit_tokens: 4
+  chunk_tokens: [16, 256]
+  branches: 16
+  num_speculative_tokens: 127
+  hybrid_num_speculative_tokens: 32
+
+# Evaluation Suites
+test_suites:
+  qwen3_8b_18:
+    in_domain:
+      - qwen3_8b_id_edits_test     # n=311, max_new=1024
+      - qwen3_8b_id_synth_test     # n=260, max_new=1024
+      - qwen3_8b_id_agent_test     # n=85,  max_new=1024
+      - qwen3_8b_id_qa_test        # n=467, max_new=1024
+    ood_coding_core:
+      - qwen3_8b_canitedit         # n=210, max_new=3072
+      - qwen3_8b_classeval         # n=100, max_new=2048
+      - qwen3_8b_humaneval         # n=164, max_new=768
+      - qwen3_8b_mbpp              # n=378, max_new=768
+      - qwen3_8b_livecodebench     # n=175, max_new=2000
+    ood_dev_qa_nl:
+      - qwen3_8b_infibench         # n=234, max_new=1024
+      - qwen3_8b_stackeval         # n=1419, max_new=1024
+      - qwen3_8b_mt_bench          # n=80,  max_new=1024
+    ood_multilingual_multipl:
+      - qwen3_8b_multipl_cpp       # n=161, max_new=768
+      - qwen3_8b_multipl_rust      # n=156, max_new=768
+      - qwen3_8b_multipl_java      # n=158, max_new=768
+      - qwen3_8b_multipl_go        # n=154, max_new=768
+      - qwen3_8b_multipl_ts        # n=159, max_new=768
+      - qwen3_8b_multipl_sh        # n=158, max_new=768
+  cross_family_18:
+    targets:
+      - qwen3_8b
+      - qwen3_14b
+      - qwen25_32b
+      - llama3_8b
+      - gemma3_27b
+      - glm4_32b
+      - muse_glimmer
+      - phi4_mini
+      - starcoder2_15b
+      - olmo2_7b
+      - granite3_3_8b
+      - falcon3_7b
+      - yi1_5_9b
+      - internlm3_8b
+      - exaone3_5_8b
+      - opencoder_8b
+      - smollm3_3b
+    suites:
+      - id_edits_test
+      - id_synth_test
+      - id_agent_test
+      - id_qa_test
+      - canitedit
+      - classeval
+      - humaneval
+      - mbpp
+      - livecodebench
+      - infibench
+      - stackeval
+      - mt_bench
+      - multipl_cpp
+      - multipl_rust
+      - multipl_java
+      - multipl_go
+      - multipl_ts
+      - multipl_sh
+  evaluation_methods:
+    baselines:
+      - greedy
+    flagship:
+      - spancast

@@ -1,0 +1,1388 @@
+paths:
+  decode: results/decode
+  logs: logs
+engine:
+  gpu_memory_utilization: 0.92
+  max_model_len: 8192
+  max_num_seqs: 64
+  seed: 42
+  enable_prefix_caching: false
+  multiprocessing: false
+  batch_invariant: false
+warmup_tokens: 64
+limit_to_plain_length: true
+thinking: false
+host_bridge:
+  threads: 12
+  max_switches: 1073741824
+code_sets:
+  id_edits_test:
+    data: data/benchmarks/id_edits_test.parquet
+    max_new_tokens: 1024
+    stop_strings:
+    - <|endoftext|>
+    - </s>
+  id_synth_test:
+    data: data/benchmarks/id_synth_test.parquet
+    max_new_tokens: 1024
+    stop_strings:
+    - <|endoftext|>
+    - </s>
+  id_agent_test:
+    data: data/benchmarks/id_agent_test.parquet
+    max_new_tokens: 1024
+    stop_strings:
+    - <|endoftext|>
+    - </s>
+    - '
+
+
+      [USER]'
+    - '
+
+
+      [OBSERVATION]'
+  id_qa_test:
+    data: data/benchmarks/id_qa_test.parquet
+    max_new_tokens: 1024
+    stop_strings:
+    - <|endoftext|>
+    - </s>
+    - '
+
+
+      [USER]'
+  canitedit:
+    data: data/benchmarks/canitedit.parquet
+    max_new_tokens: 3072
+    stop_strings: []
+  classeval:
+    data: data/benchmarks/classeval.parquet
+    max_new_tokens: 2048
+    stop_strings: []
+  humaneval:
+    data: data/benchmarks/humaneval.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - <|endoftext|>
+    - <|endofmask|>
+    - </s>
+    - '
+
+      if __name__'
+    - '
+
+      def main('
+    - '
+
+      print('
+    - '
+
+      ```
+
+      '
+  mbpp:
+    data: data/benchmarks/mbpp.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - <|endoftext|>
+    - <|endofmask|>
+    - </s>
+    - '
+
+      if __name__'
+    - '
+
+      def main('
+    - '
+
+      print('
+    - '
+
+      ```
+
+      '
+  livecodebench:
+    data: data/benchmarks/livecodebench.parquet
+    max_new_tokens: 2000
+    stop_strings:
+    - '###'
+  infibench:
+    data: data/benchmarks/infibench.parquet
+    max_new_tokens: 1024
+    stop_strings: []
+  stackeval:
+    data: data/benchmarks/stackeval.parquet
+    max_new_tokens: 1024
+    stop_strings: []
+  mt_bench:
+    data: data/benchmarks/mt_bench.parquet
+    max_new_tokens: 1024
+    stop_strings: []
+  multipl_cpp:
+    data: data/benchmarks/multipl_cpp.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - '
+
+      ```'
+  multipl_rust:
+    data: data/benchmarks/multipl_rust.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - '
+
+      ```'
+  multipl_java:
+    data: data/benchmarks/multipl_java.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - '
+
+      ```'
+  multipl_go:
+    data: data/benchmarks/multipl_go.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - '
+
+      ```'
+  multipl_ts:
+    data: data/benchmarks/multipl_ts.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - '
+
+      ```'
+  multipl_sh:
+    data: data/benchmarks/multipl_sh.parquet
+    max_new_tokens: 768
+    stop_strings:
+    - '
+
+      ```'
+sources:
+  qwen3_8b_id_edits_test:
+    model: qwen3_8b
+    set: id_edits_test
+    prompts: null
+  qwen3_8b_id_synth_test:
+    model: qwen3_8b
+    set: id_synth_test
+    prompts: null
+  qwen3_8b_id_agent_test:
+    model: qwen3_8b
+    set: id_agent_test
+    prompts: null
+  qwen3_8b_id_qa_test:
+    model: qwen3_8b
+    set: id_qa_test
+    prompts: null
+  qwen3_8b_canitedit:
+    model: qwen3_8b
+    set: canitedit
+    prompts: null
+  qwen3_8b_classeval:
+    model: qwen3_8b
+    set: classeval
+    prompts: null
+  qwen3_8b_humaneval:
+    model: qwen3_8b
+    set: humaneval
+    prompts: null
+  qwen3_8b_mbpp:
+    model: qwen3_8b
+    set: mbpp
+    prompts: null
+  qwen3_8b_livecodebench:
+    model: qwen3_8b
+    set: livecodebench
+    prompts: null
+  qwen3_8b_infibench:
+    model: qwen3_8b
+    set: infibench
+    prompts: null
+  qwen3_8b_stackeval:
+    model: qwen3_8b
+    set: stackeval
+    prompts: null
+  qwen3_8b_mt_bench:
+    model: qwen3_8b
+    set: mt_bench
+    prompts: null
+  qwen3_8b_multipl_cpp:
+    model: qwen3_8b
+    set: multipl_cpp
+    prompts: null
+  qwen3_8b_multipl_rust:
+    model: qwen3_8b
+    set: multipl_rust
+    prompts: null
+  qwen3_8b_multipl_java:
+    model: qwen3_8b
+    set: multipl_java
+    prompts: null
+  qwen3_8b_multipl_go:
+    model: qwen3_8b
+    set: multipl_go
+    prompts: null
+  qwen3_8b_multipl_ts:
+    model: qwen3_8b
+    set: multipl_ts
+    prompts: null
+  qwen3_8b_multipl_sh:
+    model: qwen3_8b
+    set: multipl_sh
+    prompts: null
+  qwen3_14b_id_edits_test:
+    model: qwen3_14b
+    set: id_edits_test
+    prompts: null
+  qwen3_14b_id_synth_test:
+    model: qwen3_14b
+    set: id_synth_test
+    prompts: null
+  qwen3_14b_id_agent_test:
+    model: qwen3_14b
+    set: id_agent_test
+    prompts: null
+  qwen3_14b_id_qa_test:
+    model: qwen3_14b
+    set: id_qa_test
+    prompts: null
+  qwen3_14b_canitedit:
+    model: qwen3_14b
+    set: canitedit
+    prompts: null
+  qwen3_14b_classeval:
+    model: qwen3_14b
+    set: classeval
+    prompts: null
+  qwen3_14b_humaneval:
+    model: qwen3_14b
+    set: humaneval
+    prompts: null
+  qwen3_14b_mbpp:
+    model: qwen3_14b
+    set: mbpp
+    prompts: null
+  qwen3_14b_livecodebench:
+    model: qwen3_14b
+    set: livecodebench
+    prompts: null
+  qwen3_14b_infibench:
+    model: qwen3_14b
+    set: infibench
+    prompts: null
+  qwen3_14b_stackeval:
+    model: qwen3_14b
+    set: stackeval
+    prompts: null
+  qwen3_14b_mt_bench:
+    model: qwen3_14b
+    set: mt_bench
+    prompts: null
+  qwen3_14b_multipl_cpp:
+    model: qwen3_14b
+    set: multipl_cpp
+    prompts: null
+  qwen3_14b_multipl_rust:
+    model: qwen3_14b
+    set: multipl_rust
+    prompts: null
+  qwen3_14b_multipl_java:
+    model: qwen3_14b
+    set: multipl_java
+    prompts: null
+  qwen3_14b_multipl_go:
+    model: qwen3_14b
+    set: multipl_go
+    prompts: null
+  qwen3_14b_multipl_ts:
+    model: qwen3_14b
+    set: multipl_ts
+    prompts: null
+  qwen3_14b_multipl_sh:
+    model: qwen3_14b
+    set: multipl_sh
+    prompts: null
+  qwen25_32b_id_edits_test:
+    model: qwen2_5_32b
+    set: id_edits_test
+    prompts: null
+  qwen25_32b_id_synth_test:
+    model: qwen2_5_32b
+    set: id_synth_test
+    prompts: null
+  qwen25_32b_id_agent_test:
+    model: qwen2_5_32b
+    set: id_agent_test
+    prompts: null
+  qwen25_32b_id_qa_test:
+    model: qwen2_5_32b
+    set: id_qa_test
+    prompts: null
+  qwen25_32b_canitedit:
+    model: qwen2_5_32b
+    set: canitedit
+    prompts: null
+  qwen25_32b_classeval:
+    model: qwen2_5_32b
+    set: classeval
+    prompts: null
+  qwen25_32b_humaneval:
+    model: qwen2_5_32b
+    set: humaneval
+    prompts: null
+  qwen25_32b_mbpp:
+    model: qwen2_5_32b
+    set: mbpp
+    prompts: null
+  qwen25_32b_livecodebench:
+    model: qwen2_5_32b
+    set: livecodebench
+    prompts: null
+  qwen25_32b_infibench:
+    model: qwen2_5_32b
+    set: infibench
+    prompts: null
+  qwen25_32b_stackeval:
+    model: qwen2_5_32b
+    set: stackeval
+    prompts: null
+  qwen25_32b_mt_bench:
+    model: qwen2_5_32b
+    set: mt_bench
+    prompts: null
+  qwen25_32b_multipl_cpp:
+    model: qwen2_5_32b
+    set: multipl_cpp
+    prompts: null
+  qwen25_32b_multipl_rust:
+    model: qwen2_5_32b
+    set: multipl_rust
+    prompts: null
+  qwen25_32b_multipl_java:
+    model: qwen2_5_32b
+    set: multipl_java
+    prompts: null
+  qwen25_32b_multipl_go:
+    model: qwen2_5_32b
+    set: multipl_go
+    prompts: null
+  qwen25_32b_multipl_ts:
+    model: qwen2_5_32b
+    set: multipl_ts
+    prompts: null
+  qwen25_32b_multipl_sh:
+    model: qwen2_5_32b
+    set: multipl_sh
+    prompts: null
+  llama3_8b_id_edits_test:
+    model: llama3_1_8b
+    set: id_edits_test
+    prompts: null
+  llama3_8b_id_synth_test:
+    model: llama3_1_8b
+    set: id_synth_test
+    prompts: null
+  llama3_8b_id_agent_test:
+    model: llama3_1_8b
+    set: id_agent_test
+    prompts: null
+  llama3_8b_id_qa_test:
+    model: llama3_1_8b
+    set: id_qa_test
+    prompts: null
+  llama3_8b_canitedit:
+    model: llama3_1_8b
+    set: canitedit
+    prompts: null
+  llama3_8b_classeval:
+    model: llama3_1_8b
+    set: classeval
+    prompts: null
+  llama3_8b_humaneval:
+    model: llama3_1_8b
+    set: humaneval
+    prompts: null
+  llama3_8b_mbpp:
+    model: llama3_1_8b
+    set: mbpp
+    prompts: null
+  llama3_8b_livecodebench:
+    model: llama3_1_8b
+    set: livecodebench
+    prompts: null
+  llama3_8b_infibench:
+    model: llama3_1_8b
+    set: infibench
+    prompts: null
+  llama3_8b_stackeval:
+    model: llama3_1_8b
+    set: stackeval
+    prompts: null
+  llama3_8b_mt_bench:
+    model: llama3_1_8b
+    set: mt_bench
+    prompts: null
+  llama3_8b_multipl_cpp:
+    model: llama3_1_8b
+    set: multipl_cpp
+    prompts: null
+  llama3_8b_multipl_rust:
+    model: llama3_1_8b
+    set: multipl_rust
+    prompts: null
+  llama3_8b_multipl_java:
+    model: llama3_1_8b
+    set: multipl_java
+    prompts: null
+  llama3_8b_multipl_go:
+    model: llama3_1_8b
+    set: multipl_go
+    prompts: null
+  llama3_8b_multipl_ts:
+    model: llama3_1_8b
+    set: multipl_ts
+    prompts: null
+  llama3_8b_multipl_sh:
+    model: llama3_1_8b
+    set: multipl_sh
+    prompts: null
+  gemma3_27b_id_edits_test:
+    model: gemma3_27b
+    set: id_edits_test
+    prompts: null
+  gemma3_27b_id_synth_test:
+    model: gemma3_27b
+    set: id_synth_test
+    prompts: null
+  gemma3_27b_id_agent_test:
+    model: gemma3_27b
+    set: id_agent_test
+    prompts: null
+  gemma3_27b_id_qa_test:
+    model: gemma3_27b
+    set: id_qa_test
+    prompts: null
+  gemma3_27b_canitedit:
+    model: gemma3_27b
+    set: canitedit
+    prompts: null
+  gemma3_27b_classeval:
+    model: gemma3_27b
+    set: classeval
+    prompts: null
+  gemma3_27b_humaneval:
+    model: gemma3_27b
+    set: humaneval
+    prompts: null
+  gemma3_27b_mbpp:
+    model: gemma3_27b
+    set: mbpp
+    prompts: null
+  gemma3_27b_livecodebench:
+    model: gemma3_27b
+    set: livecodebench
+    prompts: null
+  gemma3_27b_infibench:
+    model: gemma3_27b
+    set: infibench
+    prompts: null
+  gemma3_27b_stackeval:
+    model: gemma3_27b
+    set: stackeval
+    prompts: null
+  gemma3_27b_mt_bench:
+    model: gemma3_27b
+    set: mt_bench
+    prompts: null
+  gemma3_27b_multipl_cpp:
+    model: gemma3_27b
+    set: multipl_cpp
+    prompts: null
+  gemma3_27b_multipl_rust:
+    model: gemma3_27b
+    set: multipl_rust
+    prompts: null
+  gemma3_27b_multipl_java:
+    model: gemma3_27b
+    set: multipl_java
+    prompts: null
+  gemma3_27b_multipl_go:
+    model: gemma3_27b
+    set: multipl_go
+    prompts: null
+  gemma3_27b_multipl_ts:
+    model: gemma3_27b
+    set: multipl_ts
+    prompts: null
+  gemma3_27b_multipl_sh:
+    model: gemma3_27b
+    set: multipl_sh
+    prompts: null
+  glm4_32b_id_edits_test:
+    model: glm4_32b
+    set: id_edits_test
+    prompts: null
+  glm4_32b_id_synth_test:
+    model: glm4_32b
+    set: id_synth_test
+    prompts: null
+  glm4_32b_id_agent_test:
+    model: glm4_32b
+    set: id_agent_test
+    prompts: null
+  glm4_32b_id_qa_test:
+    model: glm4_32b
+    set: id_qa_test
+    prompts: null
+  glm4_32b_canitedit:
+    model: glm4_32b
+    set: canitedit
+    prompts: null
+  glm4_32b_classeval:
+    model: glm4_32b
+    set: classeval
+    prompts: null
+  glm4_32b_humaneval:
+    model: glm4_32b
+    set: humaneval
+    prompts: null
+  glm4_32b_mbpp:
+    model: glm4_32b
+    set: mbpp
+    prompts: null
+  glm4_32b_livecodebench:
+    model: glm4_32b
+    set: livecodebench
+    prompts: null
+  glm4_32b_infibench:
+    model: glm4_32b
+    set: infibench
+    prompts: null
+  glm4_32b_stackeval:
+    model: glm4_32b
+    set: stackeval
+    prompts: null
+  glm4_32b_mt_bench:
+    model: glm4_32b
+    set: mt_bench
+    prompts: null
+  glm4_32b_multipl_cpp:
+    model: glm4_32b
+    set: multipl_cpp
+    prompts: null
+  glm4_32b_multipl_rust:
+    model: glm4_32b
+    set: multipl_rust
+    prompts: null
+  glm4_32b_multipl_java:
+    model: glm4_32b
+    set: multipl_java
+    prompts: null
+  glm4_32b_multipl_go:
+    model: glm4_32b
+    set: multipl_go
+    prompts: null
+  glm4_32b_multipl_ts:
+    model: glm4_32b
+    set: multipl_ts
+    prompts: null
+  glm4_32b_multipl_sh:
+    model: glm4_32b
+    set: multipl_sh
+    prompts: null
+  muse_glimmer_id_edits_test:
+    model: muse_glimmer_30b
+    set: id_edits_test
+    prompts: null
+  muse_glimmer_id_synth_test:
+    model: muse_glimmer_30b
+    set: id_synth_test
+    prompts: null
+  muse_glimmer_id_agent_test:
+    model: muse_glimmer_30b
+    set: id_agent_test
+    prompts: null
+  muse_glimmer_id_qa_test:
+    model: muse_glimmer_30b
+    set: id_qa_test
+    prompts: null
+  muse_glimmer_canitedit:
+    model: muse_glimmer_30b
+    set: canitedit
+    prompts: null
+  muse_glimmer_classeval:
+    model: muse_glimmer_30b
+    set: classeval
+    prompts: null
+  muse_glimmer_humaneval:
+    model: muse_glimmer_30b
+    set: humaneval
+    prompts: null
+  muse_glimmer_mbpp:
+    model: muse_glimmer_30b
+    set: mbpp
+    prompts: null
+  muse_glimmer_livecodebench:
+    model: muse_glimmer_30b
+    set: livecodebench
+    prompts: null
+  muse_glimmer_infibench:
+    model: muse_glimmer_30b
+    set: infibench
+    prompts: null
+  muse_glimmer_stackeval:
+    model: muse_glimmer_30b
+    set: stackeval
+    prompts: null
+  muse_glimmer_mt_bench:
+    model: muse_glimmer_30b
+    set: mt_bench
+    prompts: null
+  muse_glimmer_multipl_cpp:
+    model: muse_glimmer_30b
+    set: multipl_cpp
+    prompts: null
+  muse_glimmer_multipl_rust:
+    model: muse_glimmer_30b
+    set: multipl_rust
+    prompts: null
+  muse_glimmer_multipl_java:
+    model: muse_glimmer_30b
+    set: multipl_java
+    prompts: null
+  muse_glimmer_multipl_go:
+    model: muse_glimmer_30b
+    set: multipl_go
+    prompts: null
+  muse_glimmer_multipl_ts:
+    model: muse_glimmer_30b
+    set: multipl_ts
+    prompts: null
+  muse_glimmer_multipl_sh:
+    model: muse_glimmer_30b
+    set: multipl_sh
+    prompts: null
+  phi4_mini_id_edits_test:
+    model: phi4_mini
+    set: id_edits_test
+    prompts: null
+  phi4_mini_id_synth_test:
+    model: phi4_mini
+    set: id_synth_test
+    prompts: null
+  phi4_mini_id_agent_test:
+    model: phi4_mini
+    set: id_agent_test
+    prompts: null
+  phi4_mini_id_qa_test:
+    model: phi4_mini
+    set: id_qa_test
+    prompts: null
+  phi4_mini_canitedit:
+    model: phi4_mini
+    set: canitedit
+    prompts: null
+  phi4_mini_classeval:
+    model: phi4_mini
+    set: classeval
+    prompts: null
+  phi4_mini_humaneval:
+    model: phi4_mini
+    set: humaneval
+    prompts: null
+  phi4_mini_mbpp:
+    model: phi4_mini
+    set: mbpp
+    prompts: null
+  phi4_mini_livecodebench:
+    model: phi4_mini
+    set: livecodebench
+    prompts: null
+  phi4_mini_infibench:
+    model: phi4_mini
+    set: infibench
+    prompts: null
+  phi4_mini_stackeval:
+    model: phi4_mini
+    set: stackeval
+    prompts: null
+  phi4_mini_mt_bench:
+    model: phi4_mini
+    set: mt_bench
+    prompts: null
+  phi4_mini_multipl_cpp:
+    model: phi4_mini
+    set: multipl_cpp
+    prompts: null
+  phi4_mini_multipl_rust:
+    model: phi4_mini
+    set: multipl_rust
+    prompts: null
+  phi4_mini_multipl_java:
+    model: phi4_mini
+    set: multipl_java
+    prompts: null
+  phi4_mini_multipl_go:
+    model: phi4_mini
+    set: multipl_go
+    prompts: null
+  phi4_mini_multipl_ts:
+    model: phi4_mini
+    set: multipl_ts
+    prompts: null
+  phi4_mini_multipl_sh:
+    model: phi4_mini
+    set: multipl_sh
+    prompts: null
+  starcoder2_15b_id_edits_test:
+    model: starcoder2_15b
+    set: id_edits_test
+    prompts: null
+  starcoder2_15b_id_synth_test:
+    model: starcoder2_15b
+    set: id_synth_test
+    prompts: null
+  starcoder2_15b_id_agent_test:
+    model: starcoder2_15b
+    set: id_agent_test
+    prompts: null
+  starcoder2_15b_id_qa_test:
+    model: starcoder2_15b
+    set: id_qa_test
+    prompts: null
+  starcoder2_15b_canitedit:
+    model: starcoder2_15b
+    set: canitedit
+    prompts: null
+  starcoder2_15b_classeval:
+    model: starcoder2_15b
+    set: classeval
+    prompts: null
+  starcoder2_15b_humaneval:
+    model: starcoder2_15b
+    set: humaneval
+    prompts: null
+  starcoder2_15b_mbpp:
+    model: starcoder2_15b
+    set: mbpp
+    prompts: null
+  starcoder2_15b_livecodebench:
+    model: starcoder2_15b
+    set: livecodebench
+    prompts: null
+  starcoder2_15b_infibench:
+    model: starcoder2_15b
+    set: infibench
+    prompts: null
+  starcoder2_15b_stackeval:
+    model: starcoder2_15b
+    set: stackeval
+    prompts: null
+  starcoder2_15b_mt_bench:
+    model: starcoder2_15b
+    set: mt_bench
+    prompts: null
+  starcoder2_15b_multipl_cpp:
+    model: starcoder2_15b
+    set: multipl_cpp
+    prompts: null
+  starcoder2_15b_multipl_rust:
+    model: starcoder2_15b
+    set: multipl_rust
+    prompts: null
+  starcoder2_15b_multipl_java:
+    model: starcoder2_15b
+    set: multipl_java
+    prompts: null
+  starcoder2_15b_multipl_go:
+    model: starcoder2_15b
+    set: multipl_go
+    prompts: null
+  starcoder2_15b_multipl_ts:
+    model: starcoder2_15b
+    set: multipl_ts
+    prompts: null
+  starcoder2_15b_multipl_sh:
+    model: starcoder2_15b
+    set: multipl_sh
+    prompts: null
+  olmo2_7b_id_edits_test:
+    model: olmo2_7b
+    set: id_edits_test
+    prompts: null
+  olmo2_7b_id_synth_test:
+    model: olmo2_7b
+    set: id_synth_test
+    prompts: null
+  olmo2_7b_id_agent_test:
+    model: olmo2_7b
+    set: id_agent_test
+    prompts: null
+  olmo2_7b_id_qa_test:
+    model: olmo2_7b
+    set: id_qa_test
+    prompts: null
+  olmo2_7b_canitedit:
+    model: olmo2_7b
+    set: canitedit
+    prompts: null
+  olmo2_7b_classeval:
+    model: olmo2_7b
+    set: classeval
+    prompts: null
+  olmo2_7b_humaneval:
+    model: olmo2_7b
+    set: humaneval
+    prompts: null
+  olmo2_7b_mbpp:
+    model: olmo2_7b
+    set: mbpp
+    prompts: null
+  olmo2_7b_livecodebench:
+    model: olmo2_7b
+    set: livecodebench
+    prompts: null
+  olmo2_7b_infibench:
+    model: olmo2_7b
+    set: infibench
+    prompts: null
+  olmo2_7b_stackeval:
+    model: olmo2_7b
+    set: stackeval
+    prompts: null
+  olmo2_7b_mt_bench:
+    model: olmo2_7b
+    set: mt_bench
+    prompts: null
+  olmo2_7b_multipl_cpp:
+    model: olmo2_7b
+    set: multipl_cpp
+    prompts: null
+  olmo2_7b_multipl_rust:
+    model: olmo2_7b
+    set: multipl_rust
+    prompts: null
+  olmo2_7b_multipl_java:
+    model: olmo2_7b
+    set: multipl_java
+    prompts: null
+  olmo2_7b_multipl_go:
+    model: olmo2_7b
+    set: multipl_go
+    prompts: null
+  olmo2_7b_multipl_ts:
+    model: olmo2_7b
+    set: multipl_ts
+    prompts: null
+  olmo2_7b_multipl_sh:
+    model: olmo2_7b
+    set: multipl_sh
+    prompts: null
+  granite3_3_8b_id_edits_test:
+    model: granite3_3_8b
+    set: id_edits_test
+    prompts: null
+  granite3_3_8b_id_synth_test:
+    model: granite3_3_8b
+    set: id_synth_test
+    prompts: null
+  granite3_3_8b_id_agent_test:
+    model: granite3_3_8b
+    set: id_agent_test
+    prompts: null
+  granite3_3_8b_id_qa_test:
+    model: granite3_3_8b
+    set: id_qa_test
+    prompts: null
+  granite3_3_8b_canitedit:
+    model: granite3_3_8b
+    set: canitedit
+    prompts: null
+  granite3_3_8b_classeval:
+    model: granite3_3_8b
+    set: classeval
+    prompts: null
+  granite3_3_8b_humaneval:
+    model: granite3_3_8b
+    set: humaneval
+    prompts: null
+  granite3_3_8b_mbpp:
+    model: granite3_3_8b
+    set: mbpp
+    prompts: null
+  granite3_3_8b_livecodebench:
+    model: granite3_3_8b
+    set: livecodebench
+    prompts: null
+  granite3_3_8b_infibench:
+    model: granite3_3_8b
+    set: infibench
+    prompts: null
+  granite3_3_8b_stackeval:
+    model: granite3_3_8b
+    set: stackeval
+    prompts: null
+  granite3_3_8b_mt_bench:
+    model: granite3_3_8b
+    set: mt_bench
+    prompts: null
+  granite3_3_8b_multipl_cpp:
+    model: granite3_3_8b
+    set: multipl_cpp
+    prompts: null
+  granite3_3_8b_multipl_rust:
+    model: granite3_3_8b
+    set: multipl_rust
+    prompts: null
+  granite3_3_8b_multipl_java:
+    model: granite3_3_8b
+    set: multipl_java
+    prompts: null
+  granite3_3_8b_multipl_go:
+    model: granite3_3_8b
+    set: multipl_go
+    prompts: null
+  granite3_3_8b_multipl_ts:
+    model: granite3_3_8b
+    set: multipl_ts
+    prompts: null
+  granite3_3_8b_multipl_sh:
+    model: granite3_3_8b
+    set: multipl_sh
+    prompts: null
+  falcon3_7b_id_edits_test:
+    model: falcon3_7b
+    set: id_edits_test
+    prompts: null
+  falcon3_7b_id_synth_test:
+    model: falcon3_7b
+    set: id_synth_test
+    prompts: null
+  falcon3_7b_id_agent_test:
+    model: falcon3_7b
+    set: id_agent_test
+    prompts: null
+  falcon3_7b_id_qa_test:
+    model: falcon3_7b
+    set: id_qa_test
+    prompts: null
+  falcon3_7b_canitedit:
+    model: falcon3_7b
+    set: canitedit
+    prompts: null
+  falcon3_7b_classeval:
+    model: falcon3_7b
+    set: classeval
+    prompts: null
+  falcon3_7b_humaneval:
+    model: falcon3_7b
+    set: humaneval
+    prompts: null
+  falcon3_7b_mbpp:
+    model: falcon3_7b
+    set: mbpp
+    prompts: null
+  falcon3_7b_livecodebench:
+    model: falcon3_7b
+    set: livecodebench
+    prompts: null
+  falcon3_7b_infibench:
+    model: falcon3_7b
+    set: infibench
+    prompts: null
+  falcon3_7b_stackeval:
+    model: falcon3_7b
+    set: stackeval
+    prompts: null
+  falcon3_7b_mt_bench:
+    model: falcon3_7b
+    set: mt_bench
+    prompts: null
+  falcon3_7b_multipl_cpp:
+    model: falcon3_7b
+    set: multipl_cpp
+    prompts: null
+  falcon3_7b_multipl_rust:
+    model: falcon3_7b
+    set: multipl_rust
+    prompts: null
+  falcon3_7b_multipl_java:
+    model: falcon3_7b
+    set: multipl_java
+    prompts: null
+  falcon3_7b_multipl_go:
+    model: falcon3_7b
+    set: multipl_go
+    prompts: null
+  falcon3_7b_multipl_ts:
+    model: falcon3_7b
+    set: multipl_ts
+    prompts: null
+  falcon3_7b_multipl_sh:
+    model: falcon3_7b
+    set: multipl_sh
+    prompts: null
+  yi1_5_9b_id_edits_test:
+    model: yi1_5_9b
+    set: id_edits_test
+    prompts: null
+  yi1_5_9b_id_synth_test:
+    model: yi1_5_9b
+    set: id_synth_test
+    prompts: null
+  yi1_5_9b_id_agent_test:
+    model: yi1_5_9b
+    set: id_agent_test
+    prompts: null
+  yi1_5_9b_id_qa_test:
+    model: yi1_5_9b
+    set: id_qa_test
+    prompts: null
+  yi1_5_9b_canitedit:
+    model: yi1_5_9b
+    set: canitedit
+    prompts: null
+  yi1_5_9b_classeval:
+    model: yi1_5_9b
+    set: classeval
+    prompts: null
+  yi1_5_9b_humaneval:
+    model: yi1_5_9b
+    set: humaneval
+    prompts: null
+  yi1_5_9b_mbpp:
+    model: yi1_5_9b
+    set: mbpp
+    prompts: null
+  yi1_5_9b_livecodebench:
+    model: yi1_5_9b
+    set: livecodebench
+    prompts: null
+  yi1_5_9b_infibench:
+    model: yi1_5_9b
+    set: infibench
+    prompts: null
+  yi1_5_9b_stackeval:
+    model: yi1_5_9b
+    set: stackeval
+    prompts: null
+  yi1_5_9b_mt_bench:
+    model: yi1_5_9b
+    set: mt_bench
+    prompts: null
+  yi1_5_9b_multipl_cpp:
+    model: yi1_5_9b
+    set: multipl_cpp
+    prompts: null
+  yi1_5_9b_multipl_rust:
+    model: yi1_5_9b
+    set: multipl_rust
+    prompts: null
+  yi1_5_9b_multipl_java:
+    model: yi1_5_9b
+    set: multipl_java
+    prompts: null
+  yi1_5_9b_multipl_go:
+    model: yi1_5_9b
+    set: multipl_go
+    prompts: null
+  yi1_5_9b_multipl_ts:
+    model: yi1_5_9b
+    set: multipl_ts
+    prompts: null
+  yi1_5_9b_multipl_sh:
+    model: yi1_5_9b
+    set: multipl_sh
+    prompts: null
+  internlm3_8b_id_edits_test:
+    model: internlm3_8b
+    set: id_edits_test
+    prompts: null
+  internlm3_8b_id_synth_test:
+    model: internlm3_8b
+    set: id_synth_test
+    prompts: null
+  internlm3_8b_id_agent_test:
+    model: internlm3_8b
+    set: id_agent_test
+    prompts: null
+  internlm3_8b_id_qa_test:
+    model: internlm3_8b
+    set: id_qa_test
+    prompts: null
+  internlm3_8b_canitedit:
+    model: internlm3_8b
+    set: canitedit
+    prompts: null
+  internlm3_8b_classeval:
+    model: internlm3_8b
+    set: classeval
+    prompts: null
+  internlm3_8b_humaneval:
+    model: internlm3_8b
+    set: humaneval
+    prompts: null
+  internlm3_8b_mbpp:
+    model: internlm3_8b
+    set: mbpp
+    prompts: null
+  internlm3_8b_livecodebench:
+    model: internlm3_8b
+    set: livecodebench
+    prompts: null
+  internlm3_8b_infibench:
+    model: internlm3_8b
+    set: infibench
+    prompts: null
+  internlm3_8b_stackeval:
+    model: internlm3_8b
+    set: stackeval
+    prompts: null
+  internlm3_8b_mt_bench:
+    model: internlm3_8b
+    set: mt_bench
+    prompts: null
+  internlm3_8b_multipl_cpp:
+    model: internlm3_8b
+    set: multipl_cpp
+    prompts: null
+  internlm3_8b_multipl_rust:
+    model: internlm3_8b
+    set: multipl_rust
+    prompts: null
+  internlm3_8b_multipl_java:
+    model: internlm3_8b
+    set: multipl_java
+    prompts: null
+  internlm3_8b_multipl_go:
+    model: internlm3_8b
+    set: multipl_go
+    prompts: null
+  internlm3_8b_multipl_ts:
+    model: internlm3_8b
+    set: multipl_ts
+    prompts: null
+  internlm3_8b_multipl_sh:
+    model: internlm3_8b
+    set: multipl_sh
+    prompts: null
+  exaone3_5_8b_id_edits_test:
+    model: exaone3_5_8b
+    set: id_edits_test
+    prompts: null
+  exaone3_5_8b_id_synth_test:
+    model: exaone3_5_8b
+    set: id_synth_test
+    prompts: null
+  exaone3_5_8b_id_agent_test:
+    model: exaone3_5_8b
+    set: id_agent_test
+    prompts: null
+  exaone3_5_8b_id_qa_test:
+    model: exaone3_5_8b
+    set: id_qa_test
+    prompts: null
+  exaone3_5_8b_canitedit:
+    model: exaone3_5_8b
+    set: canitedit
+    prompts: null
+  exaone3_5_8b_classeval:
+    model: exaone3_5_8b
+    set: classeval
+    prompts: null
+  exaone3_5_8b_humaneval:
+    model: exaone3_5_8b
+    set: humaneval
+    prompts: null
+  exaone3_5_8b_mbpp:
+    model: exaone3_5_8b
+    set: mbpp
+    prompts: null
+  exaone3_5_8b_livecodebench:
+    model: exaone3_5_8b
+    set: livecodebench
+    prompts: null
+  exaone3_5_8b_infibench:
+    model: exaone3_5_8b
+    set: infibench
+    prompts: null
+  exaone3_5_8b_stackeval:
+    model: exaone3_5_8b
+    set: stackeval
+    prompts: null
+  exaone3_5_8b_mt_bench:
+    model: exaone3_5_8b
+    set: mt_bench
+    prompts: null
+  exaone3_5_8b_multipl_cpp:
+    model: exaone3_5_8b
+    set: multipl_cpp
+    prompts: null
+  exaone3_5_8b_multipl_rust:
+    model: exaone3_5_8b
+    set: multipl_rust
+    prompts: null
+  exaone3_5_8b_multipl_java:
+    model: exaone3_5_8b
+    set: multipl_java
+    prompts: null
+  exaone3_5_8b_multipl_go:
+    model: exaone3_5_8b
+    set: multipl_go
+    prompts: null
+  exaone3_5_8b_multipl_ts:
+    model: exaone3_5_8b
+    set: multipl_ts
+    prompts: null
+  exaone3_5_8b_multipl_sh:
+    model: exaone3_5_8b
+    set: multipl_sh
+    prompts: null
+  opencoder_8b_id_edits_test:
+    model: opencoder_8b
+    set: id_edits_test
+    prompts: null
+  opencoder_8b_id_synth_test:
+    model: opencoder_8b
+    set: id_synth_test
+    prompts: null
+  opencoder_8b_id_agent_test:
+    model: opencoder_8b
+    set: id_agent_test
+    prompts: null
+  opencoder_8b_id_qa_test:
+    model: opencoder_8b
+    set: id_qa_test
+    prompts: null
+  opencoder_8b_canitedit:
+    model: opencoder_8b
+    set: canitedit
+    prompts: null
+  opencoder_8b_classeval:
+    model: opencoder_8b
+    set: classeval
+    prompts: null
+  opencoder_8b_humaneval:
+    model: opencoder_8b
+    set: humaneval
+    prompts: null
+  opencoder_8b_mbpp:
+    model: opencoder_8b
+    set: mbpp
+    prompts: null
+  opencoder_8b_livecodebench:
+    model: opencoder_8b
+    set: livecodebench
+    prompts: null
+  opencoder_8b_infibench:
+    model: opencoder_8b
+    set: infibench
+    prompts: null
+  opencoder_8b_stackeval:
+    model: opencoder_8b
+    set: stackeval
+    prompts: null
+  opencoder_8b_mt_bench:
+    model: opencoder_8b
+    set: mt_bench
+    prompts: null
+  opencoder_8b_multipl_cpp:
+    model: opencoder_8b
+    set: multipl_cpp
+    prompts: null
+  opencoder_8b_multipl_rust:
+    model: opencoder_8b
+    set: multipl_rust
+    prompts: null
+  opencoder_8b_multipl_java:
+    model: opencoder_8b
+    set: multipl_java
+    prompts: null
+  opencoder_8b_multipl_go:
+    model: opencoder_8b
+    set: multipl_go
+    prompts: null
+  opencoder_8b_multipl_ts:
+    model: opencoder_8b
+    set: multipl_ts
+    prompts: null
+  opencoder_8b_multipl_sh:
+    model: opencoder_8b
+    set: multipl_sh
+    prompts: null
+  smollm3_3b_id_edits_test:
+    model: smollm3_3b
+    set: id_edits_test
+    prompts: null
+  smollm3_3b_id_synth_test:
+    model: smollm3_3b
+    set: id_synth_test
+    prompts: null
+  smollm3_3b_id_agent_test:
+    model: smollm3_3b
+    set: id_agent_test
+    prompts: null
+  smollm3_3b_id_qa_test:
+    model: smollm3_3b
+    set: id_qa_test
+    prompts: null
+  smollm3_3b_canitedit:
+    model: smollm3_3b
+    set: canitedit
+    prompts: null
+  smollm3_3b_classeval:
+    model: smollm3_3b
+    set: classeval
+    prompts: null
+  smollm3_3b_humaneval:
+    model: smollm3_3b
+    set: humaneval
+    prompts: null
+  smollm3_3b_mbpp:
+    model: smollm3_3b
+    set: mbpp
+    prompts: null
+  smollm3_3b_livecodebench:
+    model: smollm3_3b
+    set: livecodebench
+    prompts: null
+  smollm3_3b_infibench:
+    model: smollm3_3b
+    set: infibench
+    prompts: null
+  smollm3_3b_stackeval:
+    model: smollm3_3b
+    set: stackeval
+    prompts: null
+  smollm3_3b_mt_bench:
+    model: smollm3_3b
+    set: mt_bench
+    prompts: null
+  smollm3_3b_multipl_cpp:
+    model: smollm3_3b
+    set: multipl_cpp
+    prompts: null
+  smollm3_3b_multipl_rust:
+    model: smollm3_3b
+    set: multipl_rust
+    prompts: null
+  smollm3_3b_multipl_java:
+    model: smollm3_3b
+    set: multipl_java
+    prompts: null
+  smollm3_3b_multipl_go:
+    model: smollm3_3b
+    set: multipl_go
+    prompts: null
+  smollm3_3b_multipl_ts:
+    model: smollm3_3b
+    set: multipl_ts
+    prompts: null
+  smollm3_3b_multipl_sh:
+    model: smollm3_3b
+    set: multipl_sh
+    prompts: null

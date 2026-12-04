@@ -1,0 +1,5 @@
+engine:
+  model: zai-org/GLM-4-32B-0414
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3

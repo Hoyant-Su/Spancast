@@ -1,0 +1,2 @@
+policy: single
+speculative: {default: null, qwen3_8b: null, qwen3_14b: null, qwen2_5_32b: null, qwen3_8_27b: null, llama3_1_8b: null, gemma3_27b: null, glm4_32b: null, muse_glimmer_30b: null, qwen2_5_0_5b: null, qwen2_5_3b: null}

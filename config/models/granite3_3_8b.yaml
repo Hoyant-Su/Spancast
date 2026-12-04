@@ -1,0 +1,5 @@
+engine:
+  model: ibm-granite/granite-3.3-8b-instruct
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3

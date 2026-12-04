@@ -1,0 +1,5 @@
+engine:
+  model: Qwen/Qwen2.5-32B-Instruct
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 4

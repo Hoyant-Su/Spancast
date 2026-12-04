@@ -1,0 +1,5 @@
+engine:
+  model: google/gemma-3-27b-it
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 4

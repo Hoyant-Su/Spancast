@@ -1,0 +1,6 @@
+engine:
+  model: bigcode/starcoder2-15b-instruct-v0.1
+  dtype: bfloat16
+  attention_backend: FLASH_ATTN
+  flash_attn_version: 3
+  max_model_len: 12288
