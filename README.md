@@ -149,3 +149,21 @@ Spancast/
 ├── config/                              # Eval config, 17 model configs, 18 benchmark suites
 └── assets/                              # Overview, architecture, and analysis figures
 ```
+
+---
+
+## Citation
+
+If you find Spancast useful in your research, please cite:
+
+```bibtex
+@misc{su2026nativedraftarchitecturesspeculative,
+      title={Native Draft Architectures for Speculative Decoding in the Coding Era},
+      author={Haoyang Su and Weiran Huang},
+      year={2026},
+      eprint={2612.05048},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2612.05048},
+}
+```
