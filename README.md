@@ -1,6 +1,14 @@
 # Spancast: Native Draft Architectures for Speculative Decoding in the Coding Era
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.05048"><img src="https://img.shields.io/badge/Paper-arXiv%3A2612.05048-b31b1b?logo=arxiv&logoColor=white" alt="Paper"/></a>
+  &nbsp;
+  <a href="https://github.com/Hoyant-Su/Spancast"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github&logoColor=white" alt="Code"/></a>
+  &nbsp;
+  <a href="https://huggingface.co/Hoyant-Su/Spancast"><img src="https://img.shields.io/badge/Model-Hugging%20Face-FFD21E?logo=huggingface&logoColor=000" alt="Model"/></a>
+</p>
+
+<p align="center">
   <img src="assets/fig_overview.png" width="100%" alt="Spancast Zero-Shot Transfer Across 17 Target Models and 18 Benchmarks"/>
 </p>
 
@@ -14,10 +22,10 @@
 
 ## What's New & Release Roadmap
 
-- **Inference Release**: Published the Spancast inference engine, Triton/CUDA kernels, Rust tree-verification host, 17 target model configs, 18 benchmark suites, and `run_inference.sh`.
+- **Preprint & Weights Live**: Paper ([arXiv:2612.05048](https://arxiv.org/abs/2612.05048)) and pretrained weights ([Hoyant-Su/Spancast](https://huggingface.co/Hoyant-Su/Spancast)) are now available on Hugging Face alongside the standalone inference engine.
 
-- [x] **Phase 1 — Inference & Evaluation Suite**: Standalone vLLM inference engine, fused kernels, and evaluation scripts.
-- [ ] **Phase 2 — Preprint & Pretrained Weights**: arXiv preprint link and HuggingFace release of the Spancast checkpoint (`step_72000.pt`) and draft tokenizer (`drafter_tokenizer.json`).
+- [x] **Phase 1 — Inference & Evaluation Suite**: Standalone vLLM inference engine, fused Triton/CUDA kernels, Rust tree-verification host, 17 target model configs, 18 benchmark suites, and `run_inference.sh`.
+- [x] **Phase 2 — Preprint & Pretrained Weights**: [arXiv:2612.05048](https://arxiv.org/abs/2612.05048) and public [Hugging Face](https://huggingface.co/Hoyant-Su/Spancast) release of `step_72000.pt` and `drafter_tokenizer.json`.
 - [ ] **Phase 3 — Training & Ablations**: Training pipeline, corpus preparation, and architectural/decoding ablation scripts.
 
 ---
@@ -78,9 +86,14 @@ pip install -r requirements.txt
 bash runtime/tree_host/build.sh
 ```
 
-### 2. Place Checkpoint & Tokenizer
+### 2. Download Checkpoint & Tokenizer
 
-Place the Spancast checkpoint and draft BPE tokenizer in `checkpoints/spancast_98m/`:
+Download the Spancast checkpoint and draft BPE tokenizer from [Hugging Face](https://huggingface.co/Hoyant-Su/Spancast):
+```bash
+huggingface-cli download Hoyant-Su/Spancast \
+  step_72000.pt drafter_tokenizer.json \
+  --local-dir checkpoints/spancast_98m
+```
 ```text
 checkpoints/spancast_98m/
 ├── step_72000.pt              # Spancast drafter weights (bfloat16)
