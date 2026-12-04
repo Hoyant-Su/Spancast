@@ -3,6 +3,8 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.05048"><img src="https://img.shields.io/badge/Paper-arXiv%3A2612.05048-b31b1b?logo=arxiv&logoColor=white" alt="Paper"/></a>
   &nbsp;
+  <a href="https://hoyant-su.github.io/Spancast/"><img src="https://img.shields.io/badge/Project%20Page-Spancast-2563eb?logo=githubpages&logoColor=white" alt="Project Page"/></a>
+  &nbsp;
   <a href="https://github.com/Hoyant-Su/Spancast"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github&logoColor=white" alt="Code"/></a>
   &nbsp;
   <a href="https://huggingface.co/Hoyant-Su/Spancast"><img src="https://img.shields.io/badge/Model-Hugging%20Face-FFD21E?logo=huggingface&logoColor=000" alt="Model"/></a>
