@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spancast-serving"
+version = "0.2.0"
+description = "Out-of-tree vLLM and SGLang speculative decoding plugins for Spancast: target-agnostic 98.6M non-Transformer drafter with Batched Multi-Slot CUDA Graphs, roofline-adaptive auto mode, and 127-node tree decoding."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    {name = "Haoyang Su"},
+    {name = "Weiran Huang"},
+]
+keywords = [
+    "speculative-decoding",
+    "vllm",
+    "vllm-plugin",
+    "sglang",
+    "llm-inference",
+    "spancast",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "huggingface_hub>=0.25",
+    "numpy>=1.24",
+    "safetensors>=0.4",
+    "tokenizers>=0.20",
+    "torch>=2.4",
+    "transformers>=4.45",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.32.0"]
+sglang = ["sglang>=1.0.0"]
+dev = ["pytest>=8.0", "build>=1.2"]
+
+[project.urls]
+Homepage = "https://hoyant-su.github.io/Spancast/"
+Repository = "https://github.com/Hoyant-Su/Spancast"
+Paper = "https://arxiv.org/abs/2612.05048"
+"Model Weights" = "https://huggingface.co/Hoyant-Su/Spancast"
+
+[project.entry-points."vllm.general_plugins"]
+spancast = "spancast_serving.vllm_plugin.plugin:register"
+
+[project.entry-points."sglang.srt.plugins"]
+spancast = "spancast_serving.sglang_plugin.spec_algo:register_sglang_spancast"
+
+[tool.setuptools.packages.find]
+include = ["spancast_serving*"]
+
+[tool.setuptools.package-data]
+"spancast_serving.kernels" = ["*.cu"]

@@ -24,10 +24,11 @@
 
 ## What's New & Release Roadmap
 
+- **Out-of-Tree `vLLM` & `SGLang` Serving Plugins (`v0.2.0`)**: Install [`spancast-serving`](integrations/README.md) (`pip install "git+https://github.com/Hoyant-Su/Spancast.git#subdirectory=integrations"`) to run Spancast directly on **stock unmodified `vllm serve`** and **stock unmodified `sglang.launch_server` 1.0+** with Batched Multi-Slot CUDA Graphs (`B=1..8`) and roofline-adaptive `mode="auto"` (`4.4×–7.6×` on `Falcon3-7B-Instruct`, `3.3×–6.6×` on `SmolLM3-3B`).
 - **Preprint & Weights Live**: Paper ([arXiv:2612.05048](https://arxiv.org/abs/2612.05048)) and pretrained weights ([Hoyant-Su/Spancast](https://huggingface.co/Hoyant-Su/Spancast)) are now available on Hugging Face alongside the standalone inference engine.
 
 - [x] **Phase 1 — Inference & Evaluation Suite**: Standalone vLLM inference engine, fused Triton/CUDA kernels, Rust tree-verification host, 17 target model configs, 18 benchmark suites, and `run_inference.sh`.
-- [x] **Phase 2 — Preprint & Pretrained Weights**: [arXiv:2612.05048](https://arxiv.org/abs/2612.05048) and public [Hugging Face](https://huggingface.co/Hoyant-Su/Spancast) release of `step_72000.pt` and `drafter_tokenizer.json`.
+- [x] **Phase 2 — Preprint, Weights & Serving Plugins**: [arXiv:2612.05048](https://arxiv.org/abs/2612.05048), standard Hugging Face `safetensors` weights ([Hoyant-Su/Spancast](https://huggingface.co/Hoyant-Su/Spancast)), and out-of-tree [`vLLM` / `SGLang` serving plugins](integrations/README.md).
 - [ ] **Phase 3 — Training & Ablations**: Training pipeline, corpus preparation, and architectural/decoding ablation scripts.
 
 ---
@@ -74,6 +75,28 @@
 | **Muse-Glimmer-30B** | Meta Muse | 21.16 | **7.61** | **5.80** | **3.65×** |
 | **Qwen2.5-32B** | Alibaba Qwen2.5 | 24.26 | **6.88** | **5.68** | **4.27×** |
 | **GLM-4-32B** | Zhipu GLM | 24.14 | **7.83** | **5.33** | **4.53×** |
+
+---
+
+## Serving with Stock `vLLM` & `SGLang` (Out-of-Tree Plugin)
+
+For production or multi-concurrency serving without modifying vLLM or SGLang, install the standalone [`spancast-serving`](integrations/README.md) plugin (`integrations/`). Both frameworks auto-discover Spancast via standard Python entry points (`vllm.general_plugins` and `sglang.srt.plugins`):
+
+```bash
+pip install "git+https://github.com/Hoyant-Su/Spancast.git#subdirectory=integrations"
+
+# Stock vLLM (v0.32+ V2 runner) — Roofline-Adaptive mode="auto" (127-node tree at c=1, batched span at c>=2)
+vllm serve tiiuae/Falcon3-7B-Instruct --dtype bfloat16 --attention-backend FLASH_ATTN \
+  --speculative-config '{"method":"spancast","model":"Hoyant-Su/Spancast","speculator_options":{"mode":"auto","branches":16,"max_sessions":16}}'
+
+# Stock SGLang (v1.0+) — Zero target-attention patches (N=17 batched span for concurrency, or N=128 native tree for c=1)
+python -m sglang.launch_server --model-path tiiuae/Falcon3-7B-Instruct --dtype bfloat16 \
+  --attention-backend flashinfer --page-size 1 \
+  --speculative-algorithm SPANCAST --speculative-draft-model-path Hoyant-Su/Spancast \
+  --speculative-num-draft-tokens 17
+```
+
+See [`integrations/README.md`](integrations/README.md) for full `c=1, 4, 8` RTX 4090 serving benchmarks across `vLLM` (`6.60×–7.58×` at `c=1`, `3.26×–4.41×` at `c=8`) and `SGLang` (`4.65×–6.23×` at `c=1`, `2.76×–3.27×` at `c=8`).
 
 ---
 
@@ -162,6 +185,7 @@ Spancast/
 │   └── tree_host/                       # Rust PyO3 extension for host-side tree assembly
 ├── infra/                               # Shared vLLM driver, chat templates, config & protocol
 ├── config/                              # Eval config, 17 model configs, 18 benchmark suites
+├── integrations/                        # Out-of-tree vLLM & SGLang serving plugins (`spancast-serving`)
 └── assets/                              # Overview, architecture, and analysis figures
 ```
 
