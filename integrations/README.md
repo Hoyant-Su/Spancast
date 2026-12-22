@@ -163,3 +163,21 @@ All numbers below are real end-to-end measurements using the exact same `98.6M` 
 | `spancast_serving/vllm_plugin/` | Official `vllm.general_plugins` entry point (`SpancastSpeculator`, `tree_backend` with startup warmup & linear causal fast-path) |
 | `spancast_serving/sglang_plugin/` | Official `sglang.srt.plugins` entry point (`SpancastSGLangWorker`, `SpancastCustomSpecAlgo`, zero target-attention patches) |
 | `tests/unit/`, `tests/gpu/` | CPU unit tests and end-to-end GPU parity & serving benchmark suites |
+
+---
+
+## Citation
+
+If you use `spancast-serving` or Spancast in your research or production serving, please cite:
+
+```bibtex
+@misc{su2026nativedraftarchitecturesspeculative,
+      title={Native Draft Architectures for Speculative Decoding in the Coding Era},
+      author={Haoyang Su and Weiran Huang},
+      year={2026},
+      eprint={2612.05048},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2612.05048},
+}
+```
