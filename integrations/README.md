@@ -18,7 +18,10 @@ Install once, then launch **stock `vllm serve`** or **stock `python -m sglang.la
 ## Installation
 
 ```bash
-# Direct install from GitHub (no repo clone needed):
+# Install from PyPI (recommended):
+pip install spancast-serving
+
+# Or install latest from GitHub:
 pip install "git+https://github.com/Hoyant-Su/Spancast.git#subdirectory=integrations"
 
 # Or editable install from a local checkout:
