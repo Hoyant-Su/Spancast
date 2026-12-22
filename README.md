@@ -8,6 +8,8 @@
   <a href="https://github.com/Hoyant-Su/Spancast"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github&logoColor=white" alt="Code"/></a>
   &nbsp;
   <a href="https://huggingface.co/Hoyant-Su/Spancast"><img src="https://img.shields.io/badge/Model-Hugging%20Face-FFD21E?logo=huggingface&logoColor=000" alt="Model"/></a>
+  &nbsp;
+  <a href="https://pypi.org/project/spancast-serving/"><img src="https://img.shields.io/pypi/v/spancast-serving?label=PyPI&logo=pypi&logoColor=white" alt="PyPI"/></a>
 </p>
 
 <p align="center">
@@ -24,7 +26,7 @@
 
 ## What's New & Release Roadmap
 
-- **Out-of-Tree `vLLM` & `SGLang` Serving Plugins (`v0.2.0`)**: Install [`spancast-serving`](integrations/README.md) (`pip install "git+https://github.com/Hoyant-Su/Spancast.git#subdirectory=integrations"`) to run Spancast directly on **stock unmodified `vllm serve`** and **stock unmodified `sglang.launch_server` 1.0+** with Batched Multi-Slot CUDA Graphs (`B=1..8`) and roofline-adaptive `mode="auto"` (`4.4×–7.6×` on `Falcon3-7B-Instruct`, `3.3×–6.6×` on `SmolLM3-3B`).
+- **Out-of-Tree `vLLM` & `SGLang` Serving Plugins (`v0.2.0`)**: Install [`spancast-serving`](integrations/README.md) (`pip install spancast-serving`) to run Spancast directly on **stock unmodified `vllm serve`** and **stock unmodified `sglang.launch_server` 1.0+** with Batched Multi-Slot CUDA Graphs (`B=1..8`) and roofline-adaptive `mode="auto"` (`4.4×–7.6×` on `Falcon3-7B-Instruct`, `3.3×–6.6×` on `SmolLM3-3B`).
 - **Preprint & Weights Live**: Paper ([arXiv:2612.05048](https://arxiv.org/abs/2612.05048)) and pretrained weights ([Hoyant-Su/Spancast](https://huggingface.co/Hoyant-Su/Spancast)) are now available on Hugging Face alongside the standalone inference engine.
 
 - [x] **Phase 1 — Inference & Evaluation Suite**: Standalone vLLM inference engine, fused Triton/CUDA kernels, Rust tree-verification host, 17 target model configs, 18 benchmark suites, and `run_inference.sh`.
@@ -83,7 +85,7 @@
 For production or multi-concurrency serving without modifying vLLM or SGLang, install the standalone [`spancast-serving`](integrations/README.md) plugin (`integrations/`). Both frameworks auto-discover Spancast via standard Python entry points (`vllm.general_plugins` and `sglang.srt.plugins`):
 
 ```bash
-pip install "git+https://github.com/Hoyant-Su/Spancast.git#subdirectory=integrations"
+pip install spancast-serving
 
 # Stock vLLM (v0.32+ V2 runner) — Roofline-Adaptive mode="auto" (127-node tree at c=1, batched span at c>=2)
 vllm serve tiiuae/Falcon3-7B-Instruct --dtype bfloat16 --attention-backend FLASH_ATTN \
