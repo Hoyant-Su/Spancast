@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spancast-serving"
-version = "0.2.0"
+version = "0.2.0.post1"
 description = "Out-of-tree vLLM and SGLang speculative decoding plugins for Spancast: target-agnostic 98.6M non-Transformer drafter with Batched Multi-Slot CUDA Graphs, roofline-adaptive auto mode, and 127-node tree decoding."
 readme = "README.md"
 license = "Apache-2.0"
