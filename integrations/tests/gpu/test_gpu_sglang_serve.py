@@ -205,6 +205,7 @@ def build_sglang_cmd(
     spancast_hf_dir: str,
     port: int,
     mode: str,
+    adaptive_config_path: str | None = None,
 ) -> list[str]:
     cmd = [
         python_bin,
@@ -255,6 +256,22 @@ def build_sglang_cmd(
             "--speculative-num-draft-tokens",
             "128",
         ]
+    elif mode == "spancast_adaptive":
+        if not adaptive_config_path:
+            raise ValueError("spancast_adaptive mode requires --adaptive-config")
+        cmd += [
+            "--speculative-algorithm",
+            "SPANCAST",
+            "--speculative-draft-model-path",
+            spancast_hf_dir,
+            "--speculative-adaptive",
+            "--speculative-adaptive-config",
+            adaptive_config_path,
+            "--speculative-num-steps",
+            "16",
+            "--speculative-num-draft-tokens",
+            "17",
+        ]
     else:
         raise ValueError(f"Unknown mode: {mode}")
     return cmd
@@ -272,6 +289,8 @@ def main() -> None:
     ap.add_argument("--num-prompts", type=int, default=8)
     ap.add_argument("--max-tokens", type=int, default=256)
     ap.add_argument("--base-port", type=int, default=19100)
+    ap.add_argument("--adaptive-config", default=None)
+    ap.add_argument("--stress-transitions", action="store_true")
     args = ap.parse_args()
 
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
@@ -281,6 +300,13 @@ def main() -> None:
 
     out_path = Path(args.out_json)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    adaptive_cfg_path = args.adaptive_config
+    if "spancast_adaptive" in modes and not adaptive_cfg_path:
+        cfg_file = out_path.parent / "spancast_adaptive_tiers.json"
+        cfg_file.write_text(
+            json.dumps({"1": {"candidate_steps": [127]}, "2": {"candidate_steps": [16]}}, indent=2)
+        )
+        adaptive_cfg_path = str(cfg_file)
     summary: dict[str, Any] = {
         "engine": "sglang",
         "target_model": args.target_model,
@@ -294,7 +320,14 @@ def main() -> None:
     for m_idx, mode in enumerate(modes):
         port = args.base_port + m_idx
         base_url = f"http://127.0.0.1:{port}"
-        cmd = build_sglang_cmd(args.python_bin, args.target_model, args.spancast_hf_dir, port, mode)
+        cmd = build_sglang_cmd(
+            args.python_bin,
+            args.target_model,
+            args.spancast_hf_dir,
+            port,
+            mode,
+            adaptive_config_path=adaptive_cfg_path,
+        )
         log_file = out_path.parent / f"{out_path.stem}_{mode}.server.log"
         print(f"\n[{mode}] Launching stock `python -m sglang.launch_server` on :{port} ...")
         print(f"[{mode}] CMD: {' '.join(cmd)}")
@@ -337,6 +370,22 @@ def main() -> None:
                         f"  [{mode} c={c}] {r['throughput_tok_s']:.1f} tok/s | "
                         f"ITL={r['itl_median_ms']:.2f} ms | TTFT={r['ttft_median_ms']:.1f} ms{ex_str}"
                     )
+                if args.stress_transitions and mode == "spancast_adaptive":
+                    # Rapidly alternate c=1 -> c=4 -> c=1 -> c=8 -> c=1 without flushing
+                    # to verify 128 <-> 17 tier switches stay bit-exact under live overlap FutureMap.
+                    trans_ok = []
+                    for tc in (1, 4, 1, 8, 1):
+                        sub_p = prompts[:tc]
+                        tr = asyncio.run(run_concurrency("127.0.0.1", port, model_id, sub_p, tc, 64, tok))
+                        if ar_c1_texts is not None:
+                            # Check prefix parity against AR c=1 outputs (64 tokens <= 256 tokens)
+                            ok = sum(
+                                ar_c1_texts[i].startswith(tr["texts"][i]) or tr["texts"][i].startswith(ar_c1_texts[i])
+                                for i in range(tc)
+                            )
+                            trans_ok.append((tc, ok, tc))
+                    mode_res["transition_stress"] = trans_ok
+                    print(f"  [{mode} transition_stress (1->4->1->8->1)] {trans_ok}")
                 summary["modes"][mode] = mode_res
             finally:
                 proc.terminate()
